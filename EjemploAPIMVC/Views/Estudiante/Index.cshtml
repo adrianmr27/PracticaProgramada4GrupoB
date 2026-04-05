@@ -1,0 +1,48 @@
+@model IEnumerable<EjemploAPIMVC.Models.EstudianteDto>
+
+@{
+    ViewData["Title"] = "Estudiantes";
+}
+
+<h1>Estudiantes</h1>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">@string.Join(" ", ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage))</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Crear nuevo estudiante</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Edad</th>
+            <th>Carrera</th>
+            <th>Promedio</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var e in Model)
+    {
+        <tr>
+            <td>@e.Id</td>
+            <td>@e.Nombre</td>
+            <td>@e.Apellido</td>
+            <td>@e.Edad</td>
+            <td>@e.Carrera</td>
+            <td>@e.Promedio</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@e.Id" class="btn btn-info btn-sm">Detalles</a>
+                <a asp-action="Edit" asp-route-id="@e.Id" class="btn btn-primary btn-sm">Editar</a>
+                <a asp-action="Delete" asp-route-id="@e.Id" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
